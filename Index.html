@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice Astana Opt - Оптовые поставки риса</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rice-orange': '#FF8C42',
+                        'rice-green': '#1B4332',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white font-sans">
+    <!-- Header -->
+    <header class="bg-rice-green text-white py-4 px-4 md:px-8 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-2xl font-bold">Rice Astana Opt</div>
+            <a href="tel:+77784998350" class="text-xl md:text-2xl font-semibold hover:text-rice-orange transition">
+                📞 8-778-499-83-50
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-rice-orange to-orange-300 text-white py-16 px-4 md:py-24">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">
+                Оптовые поставки риса в Астане для ресторанов, столовых и магазинов
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">
+                Лучшие цены, быстрая доставка. Прямые поставки
+            </p>
+            <button onclick="scrollToForm()" class="bg-white text-rice-orange font-bold text-lg md:text-xl py-4 px-8 rounded-full hover:bg-rice-green hover:text-white transition transform hover:scale-105 shadow-xl">
+                Заказать сейчас
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-16 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-rice-green">
+                Товары и цены
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 hover:shadow-2xl transition border-2 border-transparent hover:border-rice-orange">
+                    <div class="text-5xl mb-4">🌾</div>
+                    <h3 class="text-2xl font-bold mb-3 text-rice-green">Рис Комалино</h3>
+                    <div class="text-3xl font-bold text-rice-orange mb-4">300-320 ₸/кг</div>
+                    <p class="text-gray-600 text-lg">
+                        Идеален для плова и гарниров. Высокое качество
+                    </p>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 hover:shadow-2xl transition border-2 border-transparent hover:border-rice-orange">
+                    <div class="text-5xl mb-4">⭐</div>
+                    <h3 class="text-2xl font-bold mb-3 text-rice-green">Рис Лазер</h3>
+                    <div class="text-3xl font-bold text-rice-orange mb-4">900 ₸/кг</div>
+                    <p class="text-gray-600 text-lg">
+                        Премиум сорт. Отборное зерно
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center bg-rice-orange text-white py-4 px-6 rounded-xl">
+                <p class="text-lg font-semibold">💡 Цены зависят от объемов закупки</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="orderForm" class="py-16 px-4 bg-white">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-rice-green">
+                Оформить заявку
+            </h2>
+
+            <form id="riceOrderForm" class="bg-gray-50 rounded-2xl shadow-xl p-6 md:p-8 border-2 border-rice-orange">
+                <!-- Name -->
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold mb-2 text-rice-green" for="name">
+                        Имя <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-rice-orange focus:outline-none text-lg"
+                        placeholder="Ваше имя"
+                    >
+                </div>
+
+                <!-- Organization -->
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold mb-2 text-rice-green" for="organization">
+                        Название организации
+                    </label>
+                    <input 
+                        type="text" 
+                        id="organization" 
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-rice-orange focus:outline-none text-lg"
+                        placeholder="ТОО, ИП или оставьте пустым"
+                    >
+                </div>
+
+                <!-- Rice Type -->
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold mb-2 text-rice-green" for="riceType">
+                        Выбор сорта риса <span class="text-red-500">*</span>
+                    </label>
+                    <select 
+                        id="riceType" 
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-rice-orange focus:outline-none text-lg"
+                    >
+                        <option value="">Выберите сорт</option>
+                        <option value="Комалино">Комалино (300-320 ₸/кг)</option>
+                        <option value="Лазер">Лазер (900 ₸/кг)</option>
+                        <option value="Оба варианта">Оба варианта</option>
+                    </select>
+                </div>
+
+                <!-- Volume -->
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold mb-2 text-rice-green" for="volume">
+                        Необходимый объем (кг) <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        id="volume" 
+                        required
+                        min="1"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-rice-orange focus:outline-none text-lg"
+                        placeholder="Например: 100"
+                    >
+                </div>
+
+                <!-- Comment -->
+                <div class="mb-8">
+                    <label class="block text-lg font-semibold mb-2 text-rice-green" for="comment">
+                        Комментарий
+                    </label>
+                    <textarea 
+                        id="comment" 
+                        rows="4"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-rice-orange focus:outline-none text-lg"
+                        placeholder="Дополнительная информация (опционально)"
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit"
+                    class="w-full bg-rice-green text-white font-bold text-xl py-4 rounded-xl hover:bg-rice-orange transition transform hover:scale-105 shadow-lg"
+                >
+                    📱 Отправить заказ в WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-rice-green text-white py-10 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h3 class="text-2xl font-bold mb-4">Rice Astana Opt</h3>
+            <p class="text-lg mb-2">📍 г. Астана</p>
+            <p class="text-lg mb-4">📞 8-778-499-83-50</p>
+            <div class="border-t border-white/30 pt-4 mt-4">
+                <p class="text-sm opacity-80">© 2024 Rice Astana Opt. Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToForm() {
+            document.getElementById('orderForm').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        document.getElementById('riceOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const organization = document.getElementById('organization').value;
+            const riceType = document.getElementById('riceType').value;
+            const volume = document.getElementById('volume').value;
+            const comment = document.getElementById('comment').value;
+            
+            // Формируем текст сообщения
+            let message = `Здравствуйте! Хочу заказать рис.\n\n`;
+            message += `Имя: ${name}\n`;
+            
+            if (organization) {
+                message += `Организация: ${organization}\n`;
+            }
+            
+            message += `Сорт: ${riceType}\n`;
+            message += `Объем: ${volume} кг\n`;
+            
+            if (comment) {
+                message += `Комментарий: ${comment}`;
+            }
+            
+            // Кодируем текст для URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Формируем WhatsApp ссылку
+            const whatsappURL = `https://wa.me/77784998350?text=${encodedMessage}`;
+            
+            // Открываем WhatsApp
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+</body>
+</html>
